@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adriano Lima | Consultor de Seguro Veicular</title>
+<meta name="description" content="Proteja seu veículo com quem entende do assunto. Cotação gratuita de seguro auto com Adriano Lima, parceiro Protebem e APVS.">
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- FontAwesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+  /* ===== Reset & Variáveis ===== */
+  :root {
+    --azul-escuro: #0a1f44;
+    --azul-medio: #0f2f5f;
+    --azul-claro: #1b3d75;
+    --laranja: #ff7a1a;
+    --laranja-hover: #e8690e;
+    --verde: #25d366;
+    --verde-hover: #1ebe5b;
+    --branco: #ffffff;
+    --cinza-claro: #f4f6f9;
+    --cinza-texto: #5a6472;
+    --sombra: 0 10px 30px rgba(10, 31, 68, 0.12);
+    --radius: 14px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    color: var(--azul-escuro);
+    line-height: 1.6;
+    background: var(--branco);
+    overflow-x: hidden;
+  }
+
+  img { max-width: 100%; display: block; }
+
+  a { text-decoration: none; color: inherit; }
+
+  ul { list-style: none; }
+
+  .container {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  section { padding: 70px 0; }
+
+  h1, h2, h3 { line-height: 1.25; }
+
+  /* ===== Botões ===== */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 32px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1rem;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    text-align: center;
+  }
+
+  .btn-primary {
+    background: var(--laranja);
+    color: var(--branco);
+    box-shadow: 0 8px 20px rgba(255, 122, 26, 0.35);
+  }
+
+  .btn-primary:hover {
+    background: var(--laranja-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(255, 122, 26, 0.45);
+  }
+
+  .btn-full { width: 100%; }
+
+  /* ===== Header / Hero ===== */
+  .hero {
+    background: linear-gradient(135deg, var(--azul-escuro) 0%, var(--azul-medio) 55%, var(--azul-claro) 100%);
+    color: var(--branco);
+    padding: 50px 0 70px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -120px;
+    right: -120px;
+    width: 380px;
+    height: 380px;
+    background: radial-gradient(circle, rgba(255,122,26,0.18) 0%, rgba(255,122,26,0) 70%);
+    border-radius: 50%;
+  }
+
+  .navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 40px;
+  }
+
+  .logo {
+    font-size: 1.4rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo i { color: var(--laranja); }
+
+  .hero-content {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    flex-wrap: wrap;
+  }
+
+  .hero-text { flex: 1 1 480px; }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 8px 16px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    margin-bottom: 22px;
+  }
+
+  .hero-badge i { color: var(--verde); }
+
+  .hero-text h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+  }
+
+  .hero-text .highlight { color: var(--laranja); }
+
+  .hero-text p {
+    font-size: 1.1rem;
+    color: #cfd9ea;
+    margin-bottom: 32px;
+    max-width: 520px;
+  }
+
+  .hero-trust {
+    display: flex;
+    gap: 24px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+  }
+
+  .hero-trust div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: #cfd9ea;
+  }
+
+  .hero-trust i { color: var(--verde); }
+
+  .hero-image { flex: 1 1 320px; display: flex; justify-content: center; }
+
+  /* Placeholder da foto do consultor — trocar o conteúdo desta div por uma <img> real */
+  .consultor-foto {
+    width: 320px;
+    height: 380px;
+    border-radius: var(--radius);
+    background: linear-gradient(160deg, var(--azul-claro), var(--azul-medio));
+    border: 4px solid rgba(255,255,255,0.15);
+    box-shadow: var(--sombra);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.75);
+    text-align: center;
+    gap: 14px;
+    position: relative;
+  }
+
+  .consultor-foto i { font-size: 4.5rem; color: rgba(255,255,255,0.5); }
+
+  .consultor-foto span {
+    font-size: 0.85rem;
+    padding: 0 20px;
+  }
+
+  .consultor-nome-tag {
+    position: absolute;
+    bottom: -18px;
+    background: var(--laranja);
+    color: var(--branco);
+    padding: 10px 22px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    box-shadow: 0 8px 18px rgba(255,122,26,0.4);
+    white-space: nowrap;
+  }
+
+  /* ===== Barra de Credibilidade ===== */
+  .credibilidade {
+    background: var(--cinza-claro);
+    padding: 30px 0;
+    border-bottom: 1px solid #e4e9f0;
+  }
+
+  .credibilidade-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    text-align: center;
+  }
+
+  .credibilidade-label {
+    font-weight: 700;
+    color: var(--cinza-texto);
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .seguradoras {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .seguradora-logo {
+    font-weight: 800;
+    font-size: 1.3rem;
+    color: var(--azul-escuro);
+    padding: 8px 20px;
+    background: var(--branco);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(10,31,68,0.08);
+    letter-spacing: 0.5px;
+  }
+
+  .seguradora-logo span { color: var(--laranja); }
+
+  /* ===== Seção genérica de título ===== */
+  .section-title {
+    text-align: center;
+    max-width: 620px;
+    margin: 0 auto 50px;
+  }
+
+  .section-title .eyebrow {
+    display: inline-block;
+    color: var(--laranja);
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+
+  .section-title h2 {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--azul-escuro);
+    margin-bottom: 14px;
+  }
+
+  .section-title p { color: var(--cinza-texto); font-size: 1.05rem; }
+
+  /* ===== Diferenciais (Cards) ===== */
+  .diferenciais { background: var(--branco); }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+
+  .card {
+    background: var(--branco);
+    border: 1px solid #eef1f6;
+    border-radius: var(--radius);
+    padding: 36px 28px;
+    text-align: center;
+    box-shadow: var(--sombra);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 40px rgba(10,31,68,0.16);
+  }
+
+  .card-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--azul-escuro), var(--azul-claro));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 22px;
+  }
+
+  .card-icon i { font-size: 1.7rem; color: var(--branco); }
+
+  .card h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--azul-escuro);
+  }
+
+  .card p { color: var(--cinza-texto); font-size: 0.98rem; }
+
+  /* ===== Captura de Leads ===== */
+  .leads {
+    background: linear-gradient(135deg, var(--azul-escuro) 0%, var(--azul-medio) 100%);
+    color: var(--branco);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .leads::before {
+    content: '';
+    position: absolute;
+    bottom: -150px;
+    left: -150px;
+    width: 380px;
+    height: 380px;
+    background: radial-gradient(circle, rgba(37,211,102,0.15) 0%, rgba(37,211,102,0) 70%);
+    border-radius: 50%;
+  }
+
+  .leads-wrap {
+    display: flex;
+    gap: 50px;
+    align-items: center;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+  }
+
+  .leads-text { flex: 1 1 380px; }
+
+  .leads-text h2 { font-size: 2rem; font-weight: 800; margin-bottom: 16px; }
+
+  .leads-text p { color: #cfd9ea; font-size: 1.05rem; margin-bottom: 24px; }
+
+  .leads-lista li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    color: #e4ecf7;
+  }
+
+  .leads-lista i { color: var(--verde); }
+
+  .form-card {
+    flex: 1 1 380px;
+    background: var(--branco);
+    color: var(--azul-escuro);
+    border-radius: var(--radius);
+    padding: 36px 32px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+  }
+
+  .form-card h3 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .form-card .form-sub {
+    color: var(--cinza-texto);
+    font-size: 0.9rem;
+    margin-bottom: 24px;
+  }
+
+  .form-group { margin-bottom: 18px; }
+
+  .form-group label {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--azul-escuro);
+  }
+
+  .form-group input {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1.5px solid #dde3ec;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    background: var(--cinza-claro);
+  }
+
+  .form-group input:focus {
+    outline: none;
+    border-color: var(--azul-claro);
+    box-shadow: 0 0 0 3px rgba(27,61,117,0.12);
+    background: var(--branco);
+  }
+
+  .form-group input.erro {
+    border-color: #e0453c;
+    box-shadow: 0 0 0 3px rgba(224,69,60,0.12);
+  }
+
+  .form-erro-msg {
+    color: #e0453c;
+    font-size: 0.8rem;
+    margin-top: 5px;
+    display: none;
+  }
+
+  .form-erro-msg.visivel { display: block; }
+
+  .form-feedback {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    background: #e8f9ee;
+    color: #1a7d43;
+    padding: 14px 16px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-top: 16px;
+  }
+
+  .form-feedback.visivel { display: flex; }
+
+  .form-privacidade {
+    font-size: 0.78rem;
+    color: var(--cinza-texto);
+    text-align: center;
+    margin-top: 14px;
+  }
+
+  /* ===== FAQ ===== */
+  .faq { background: var(--cinza-claro); }
+
+  .faq-lista { max-width: 780px; margin: 0 auto; }
+
+  .faq-item {
+    background: var(--branco);
+    border-radius: 12px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 16px rgba(10,31,68,0.06);
+    overflow: hidden;
+    border: 1px solid #eef1f6;
+  }
+
+  .faq-pergunta {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: none;
+    border: none;
+    padding: 22px 24px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--azul-escuro);
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .faq-pergunta .icon-toggle {
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--cinza-claro);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+    color: var(--azul-medio);
+  }
+
+  .faq-item.ativo .faq-pergunta .icon-toggle {
+    background: var(--laranja);
+    color: var(--branco);
+    transform: rotate(45deg);
+  }
+
+  .faq-resposta {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.35s ease;
+    padding: 0 24px;
+  }
+
+  .faq-resposta p {
+    color: var(--cinza-texto);
+    padding-bottom: 22px;
+    font-size: 0.96rem;
+  }
+
+  .faq-item.ativo .faq-resposta {
+    max-height: 300px;
+  }
+
+  /* ===== Footer ===== */
+  footer {
+    background: #071630;
+    color: #b9c4d6;
+    padding: 60px 0 24px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .footer-col h4 {
+    color: var(--branco);
+    font-size: 1.05rem;
+    margin-bottom: 18px;
+    font-weight: 700;
+  }
+
+  .footer-col p, .footer-col li {
+    font-size: 0.92rem;
+    margin-bottom: 10px;
+  }
+
+  .footer-col a { transition: color 0.2s ease; }
+  .footer-col a:hover { color: var(--laranja); }
+
+  .footer-col li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .footer-col i { color: var(--laranja); width: 18px; }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 24px;
+    font-size: 0.85rem;
+  }
+
+  .footer-bottom a:hover { color: var(--branco); }
+
+  /* ===== Botão Flutuante WhatsApp ===== */
+  .whatsapp-float {
+    position: fixed;
+    bottom: 26px;
+    right: 26px;
+    width: 62px;
+    height: 62px;
+    background: var(--verde);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 25px rgba(37,211,102,0.5);
+    z-index: 999;
+    transition: transform 0.25s ease, background-color 0.25s ease;
+    animation: pulse 2.2s infinite;
+  }
+
+  .whatsapp-float i { color: var(--branco); font-size: 1.8rem; }
+
+  .whatsapp-float:hover {
+    background: var(--verde-hover);
+    transform: scale(1.08);
+  }
+
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(37,211,102,0.5); }
+    70% { box-shadow: 0 0 0 16px rgba(37,211,102,0); }
+    100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
+  }
+
+  /* ===== Responsividade ===== */
+  @media (max-width: 900px) {
+    .cards-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+    .hero-text h1 { font-size: 2.1rem; }
+  }
+
+  @media (max-width: 600px) {
+    section { padding: 50px 0; }
+    .hero { padding: 30px 0 60px; }
+    .navbar { padding-bottom: 26px; }
+    .logo { font-size: 1.15rem; }
+    .hero-text h1 { font-size: 1.7rem; }
+    .hero-text p { font-size: 1rem; }
+    .consultor-foto { width: 100%; max-width: 300px; height: 320px; }
+    .section-title h2 { font-size: 1.6rem; }
+    .form-card { padding: 28px 22px; }
+    .leads-text h2 { font-size: 1.6rem; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    .whatsapp-float { width: 56px; height: 56px; bottom: 18px; right: 18px; }
+    .whatsapp-float i { font-size: 1.6rem; }
+    .credibilidade-wrap { flex-direction: column; gap: 16px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ===== HEADER / HERO ===== -->
+  <header class="hero">
+    <div class="container">
+      <nav class="navbar">
+        <div class="logo"><i class="fa-solid fa-shield-halved"></i> Adriano Lima | Seguros</div>
+      </nav>
+
+      <div class="hero-content">
+        <div class="hero-text">
+          <span class="hero-badge"><i class="fa-solid fa-circle-check"></i> Cotação 100% gratuita e sem compromisso</span>
+          <h1>Proteja seu veículo com quem entende do assunto. <span class="highlight">Seguro justo</span> e sem dor de cabeça.</h1>
+          <p>Fale com Adriano Lima e encontre a proteção ideal para o seu perfil através da Protebem ou APVS.</p>
+          <a href="#leads" class="btn btn-primary">
+            <i class="fa-solid fa-file-invoice"></i> Fazer Cotação Gratuita
+          </a>
+
+          <div class="hero-trust">
+            <div><i class="fa-solid fa-star"></i> Atendimento personalizado</div>
+            <div><i class="fa-solid fa-star"></i> Resposta rápida via WhatsApp</div>
+          </div>
+        </div>
+
+        <div class="hero-image">
+          <!-- Placeholder para foto profissional do Adriano. Substitua o conteúdo por: <img src="foto-adriano.jpg" alt="Adriano Lima" class="consultor-foto"> -->
+          <div class="consultor-foto">
+            <i class="fa-solid fa-user-tie"></i>
+            <span>Foto profissional de Adriano Lima aqui</span>
+            <div class="consultor-nome-tag">Adriano Lima — Consultor</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== BARRA DE CREDIBILIDADE ===== -->
+  <div class="credibilidade">
+    <div class="container credibilidade-wrap">
+      <span class="credibilidade-label">Parceiro Oficial:</span>
+      <div class="seguradoras">
+        <span class="seguradora-logo">Prote<span>bem</span></span>
+        <span class="seguradora-logo">APV<span>S</span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== DIFERENCIAIS ===== -->
+  <section class="diferenciais">
+    <div class="container">
+      <div class="section-title">
+        <span class="eyebrow">Por que escolher o Adriano</span>
+        <h2>Diferenciais que fazem a diferença</h2>
+        <p>Um atendimento consultivo, humano e focado em encontrar a melhor cobertura para você.</p>
+      </div>
+
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-icon"><i class="fa-solid fa-comments"></i></div>
+          <h3>Atendimento Direto</h3>
+          <p>Sem robôs, sem centrais de atendimento. Fale diretamente com o Adriano e tire suas dúvidas na hora.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon"><i class="fa-solid fa-car-burst"></i></div>
+          <h3>Suporte em Sinistros</h3>
+          <p>Auxílio completo em caso de acidentes ou roubo, do primeiro contato até a resolução do seu caso.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon"><i class="fa-solid fa-award"></i></div>
+          <h3>As Melhores Opções</h3>
+          <p>Coberturas pelas consagradas seguradoras Protebem e APVS, com planos sob medida para seu perfil.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CAPTURA DE LEADS ===== -->
+  <section class="leads" id="leads">
+    <div class="container leads-wrap">
+      <div class="leads-text">
+        <h2>Receba sua cotação personalizada</h2>
+        <p>Preencha o formulário abaixo e o Adriano entrará em contato com você pelo WhatsApp com as melhores opções de cobertura.</p>
+        <ul class="leads-lista">
+          <li><i class="fa-solid fa-circle-check"></i> Resposta em até algumas horas</li>
+          <li><i class="fa-solid fa-circle-check"></i> Sem compromisso de contratação</li>
+          <li><i class="fa-solid fa-circle-check"></i> Atendimento humanizado do início ao fim</li>
+        </ul>
+      </div>
+
+      <div class="form-card">
+        <h3>Solicite sua cotação</h3>
+        <p class="form-sub">Leva menos de 1 minuto para preencher.</p>
+
+        <form id="form-cotacao" novalidate>
+          <div class="form-group">
+            <label for="nome">Nome completo</label>
+            <input type="text" id="nome" name="nome" placeholder="Digite seu nome">
+            <span class="form-erro-msg" id="erro-nome">Por favor, informe seu nome.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="whatsapp">WhatsApp</label>
+            <input type="tel" id="whatsapp" name="whatsapp" placeholder="(35) 99999-9999">
+            <span class="form-erro-msg" id="erro-whatsapp">Informe um número de WhatsApp válido.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="modelo">Modelo do carro</label>
+            <input type="text" id="modelo" name="modelo" placeholder="Ex: Honda Civic 2020">
+            <span class="form-erro-msg" id="erro-modelo">Informe o modelo do seu veículo.</span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">
+            <i class="fa-solid fa-paper-plane"></i> Receber Minha Cotação
+          </button>
+
+          <div class="form-feedback" id="form-feedback">
+            <i class="fa-solid fa-circle-check"></i> Recebemos seus dados! Adriano vai te chamar no WhatsApp em breve.
+          </div>
+        </form>
+
+        <p class="form-privacidade">Seus dados estão seguros e não serão compartilhados com terceiros.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="faq">
+    <div class="container">
+      <div class="section-title">
+        <span class="eyebrow">Dúvidas frequentes</span>
+        <h2>Perguntas que todo mundo faz</h2>
+        <p>Não encontrou sua resposta? Fale direto com o Adriano pelo WhatsApp.</p>
+      </div>
+
+      <div class="faq-lista">
+        <div class="faq-item">
+          <button class="faq-pergunta">
+            A Protebem e a APVS cobrem motoristas de aplicativo?
+            <span class="icon-toggle"><i class="fa-solid fa-plus"></i></span>
+          </button>
+          <div class="faq-resposta">
+            <p>Sim. Existem planos específicos para quem utiliza o veículo para trabalhar com aplicativos como Uber e 99. O Adriano avalia seu perfil de uso e indica a cobertura mais adequada para essa finalidade.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-pergunta">
+            Como funciona o acionamento em caso de sinistro?
+            <span class="icon-toggle"><i class="fa-solid fa-plus"></i></span>
+          </button>
+          <div class="faq-resposta">
+            <p>Basta entrar em contato diretamente com o Adriano, que vai te orientar em cada etapa do processo junto à seguradora, desde a abertura do sinistro até a conclusão do reparo ou indenização.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-pergunta">
+            Quais documentos preciso para cotar?
+            <span class="icon-toggle"><i class="fa-solid fa-plus"></i></span>
+          </button>
+          <div class="faq-resposta">
+            <p>Geralmente é necessário o documento do veículo (CRLV), CNH do condutor principal e um comprovante de endereço. O Adriano informa se algum documento adicional é necessário conforme seu caso.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Adriano Lima</h4>
+          <p>Consultor especializado em seguro veicular, parceiro oficial Protebem e APVS.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contato</h4>
+          <ul>
+            <li><i class="fa-brands fa-whatsapp"></i> <a href="https://wa.me/5511972292688?text=Ol%C3%A1%2C%20Adriano!%20Gostaria%20de%20fazer%20uma%20cota%C3%A7%C3%A3o%20de%20seguro." target="_blank" rel="noopener">(11) 97229-2688</a></li>
+            <li><i class="fa-solid fa-envelope"></i> <a href="mailto:contato@adrianolimaseguros.com.br">contato@adrianolimaseguros.com.br</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Endereço</h4>
+          <ul>
+            <li><i class="fa-solid fa-location-dot"></i> Santa Rita do Sapucaí, MG</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="ano-atual"></span> Adriano Lima Seguros. Todos os direitos reservados.</span>
+        <a href="#">Política de Privacidade</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== BOTÃO FLUTUANTE WHATSAPP ===== -->
+  <a href="https://wa.me/5511972292688?text=Ol%C3%A1%2C%20Adriano!%20Gostaria%20de%20fazer%20uma%20cota%C3%A7%C3%A3o%20de%20seguro." class="whatsapp-float" target="_blank" rel="noopener" aria-label="Fale conosco no WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <script>
+    // ===== Ano atual no rodapé =====
+    document.getElementById('ano-atual').textContent = new Date().getFullYear();
+
+    // ===== FAQ Accordion =====
+    const faqItems = document.querySelectorAll('.faq-item');
+
+    faqItems.forEach(item => {
+      const pergunta = item.querySelector('.faq-pergunta');
+
+      pergunta.addEventListener('click', () => {
+        const jaAtivo = item.classList.contains('ativo');
+
+        // Fecha todos os itens antes de abrir o clicado (accordion exclusivo)
+        faqItems.forEach(i => i.classList.remove('ativo'));
+
+        if (!jaAtivo) {
+          item.classList.add('ativo');
+        }
+      });
+    });
+
+    // ===== Validação do formulário de cotação =====
+    const form = document.getElementById('form-cotacao');
+    const feedback = document.getElementById('form-feedback');
+
+    const campos = {
+      nome: {
+        input: document.getElementById('nome'),
+        erro: document.getElementById('erro-nome'),
+        validar: valor => valor.trim().length >= 3
+      },
+      whatsapp: {
+        input: document.getElementById('whatsapp'),
+        erro: document.getElementById('erro-whatsapp'),
+        validar: valor => valor.replace(/\D/g, '').length >= 10
+      },
+      modelo: {
+        input: document.getElementById('modelo'),
+        erro: document.getElementById('erro-modelo'),
+        validar: valor => valor.trim().length >= 2
+      }
+    };
+
+    // Máscara simples para o campo de WhatsApp
+    campos.whatsapp.input.addEventListener('input', (e) => {
+      let valor = e.target.value.replace(/\D/g, '').slice(0, 11);
+      if (valor.length > 6) {
+        valor = valor.replace(/(\d{2})(\d{5})(\d{0,4})/, '($1) $2-$3');
+      } else if (valor.length > 2) {
+        valor = valor.replace(/(\d{2})(\d{0,5})/, '($1) $2');
+      } else if (valor.length > 0) {
+        valor = valor.replace(/(\d{0,2})/, '($1');
+      }
+      e.target.value = valor;
+    });
+
+    function validarCampo(chave) {
+      const campo = campos[chave];
+      const valido = campo.validar(campo.input.value);
+
+      campo.input.classList.toggle('erro', !valido);
+      campo.erro.classList.toggle('visivel', !valido);
+
+      return valido;
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      let formValido = true;
+
+      Object.keys(campos).forEach(chave => {
+        if (!validarCampo(chave)) {
+          formValido = false;
+        }
+      });
+
+      if (formValido) {
+        feedback.classList.add('visivel');
+        form.reset();
+
+        // Esconde a mensagem de sucesso após alguns segundos
+        setTimeout(() => {
+          feedback.classList.remove('visivel');
+        }, 6000);
+      } else {
+        feedback.classList.remove('visivel');
+      }
+    });
+
+    // Remove o estado de erro assim que o usuário começa a corrigir o campo
+    Object.keys(campos).forEach(chave => {
+      campos[chave].input.addEventListener('input', () => {
+        if (campos[chave].input.classList.contains('erro')) {
+          validarCampo(chave);
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
