@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gestão Financeira | ABBL Group</title>
+<meta name="description" content="Gestão Financeira ABBL Group.">
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- FontAwesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<!-- Estilos compartilhados -->
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/layout.css">
+
+<style>
+  /* ===== Estilos específicos desta página ===== */
+
+  /* ===== Listas de serviços / segmentos ===== */
+  .listas-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+
+  .lista-titulo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--azul-escuro);
+    color: var(--branco);
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 14px 22px;
+    border-radius: 50px;
+    margin-bottom: 22px;
+  }
+
+  .lista-titulo i { color: var(--verde); }
+
+  .lista-check li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #eef1f6;
+    font-weight: 600;
+    color: var(--azul-escuro);
+    font-size: 0.98rem;
+  }
+
+  .lista-check li:last-child { border-bottom: none; }
+
+  .lista-check li i { color: var(--verde); margin-top: 3px; flex-shrink: 0; }
+
+  /* ===== Benefícios em ícones (faixa) ===== */
+  .beneficios-faixa {
+    background: var(--cinza-claro);
+    padding: 44px 0;
+  }
+
+  .beneficios-faixa-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 24px;
+    text-align: center;
+  }
+
+  .beneficio-faixa-item .servico-icon {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--verde), #17994c);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 14px;
+  }
+
+  .beneficio-faixa-item .servico-icon i { font-size: 1.3rem; color: var(--branco); }
+
+  .beneficio-faixa-item p { font-weight: 700; font-size: 0.88rem; color: var(--azul-escuro); }
+
+  /* ===== Seção de ajuda a endividados ===== */
+  .endividados {
+    background: linear-gradient(135deg, var(--azul-escuro) 0%, var(--azul-medio) 100%);
+    color: var(--branco);
+  }
+
+  .endividados .container {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    flex-wrap: wrap;
+  }
+
+  .endividados-text { flex: 1 1 460px; }
+
+  .endividados-text h2 { font-size: 1.9rem; font-weight: 800; margin-bottom: 16px; }
+
+  .endividados-text p { color: #cfd9ea; margin-bottom: 16px; }
+
+  .endividados-lista { flex: 1 1 380px; }
+
+  .endividados-lista li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+    font-size: 0.98rem;
+    color: #e4ecf7;
+  }
+
+  .endividados-lista li:last-child { border-bottom: none; }
+
+  .endividados-lista li i { color: var(--verde); margin-top: 3px; flex-shrink: 0; }
+
+  @media (max-width: 900px) {
+    .listas-grid { grid-template-columns: 1fr; gap: 30px; }
+    .beneficios-faixa-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  @media (max-width: 600px) {
+    .beneficios-faixa-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">
+      <a href="../../index.html" class="topbar-logo"><i class="fa-solid fa-shield-halved"></i> ABBL Group</a>
+      <div class="topbar-info">
+        <div><i class="fa-solid fa-location-dot"></i> <span>Santa Rita do Sapucaí, MG</span></div>
+        <div><i class="fa-solid fa-phone"></i> <span>(11) 97229-2688</span></div>
+      </div>
+    </div>
+  </div>
+
+  <header class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Nossos Serviços</span>
+      <h1>Tenha o controle total das finanças do seu negócio!</h1>
+      <p>Organização financeira para pequenos comércios. Mais organização, mais controle e mais lucro para o seu negócio.</p>
+      <a href="https://wa.me/5511972292688?text=Ol%C3%A1!%20Quero%20solicitar%20um%20or%C3%A7amento%20de%20Gest%C3%A3o%20Financeira%20sem%20compromisso." target="_blank" rel="noopener" class="btn btn-primary" style="margin-top: 20px;">
+        <i class="fa-brands fa-whatsapp"></i> Solicitar Orçamento Sem Compromisso
+      </a>
+      <div class="breadcrumb">
+        <a href="../../index.html">Início</a> / Gestão Financeira
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== NOSSOS SERVIÇOS / SEGMENTOS ATENDIDOS ===== -->
+  <section>
+    <div class="container">
+      <div class="listas-grid">
+        <div>
+          <span class="lista-titulo"><i class="fa-solid fa-clipboard-list"></i> Nossos Serviços</span>
+          <ul class="lista-check">
+            <li><i class="fa-solid fa-circle-check"></i> Controle de entradas e saídas</li>
+            <li><i class="fa-solid fa-circle-check"></i> Controle do fluxo de caixa</li>
+            <li><i class="fa-solid fa-circle-check"></i> Organização financeira</li>
+            <li><i class="fa-solid fa-circle-check"></i> Controle de contas a pagar e receber</li>
+            <li><i class="fa-solid fa-circle-check"></i> Relatórios financeiros</li>
+            <li><i class="fa-solid fa-circle-check"></i> Redução de desperdícios e aumento da lucratividade</li>
+            <li><i class="fa-solid fa-circle-check"></i> Acompanhamento financeiro para tomada de decisões</li>
+          </ul>
+        </div>
+
+        <div>
+          <span class="lista-titulo"><i class="fa-solid fa-store"></i> Atendemos Diversos Segmentos</span>
+          <ul class="lista-check">
+            <li><i class="fa-solid fa-cart-shopping"></i> Mercadinhos</li>
+            <li><i class="fa-solid fa-wine-bottle"></i> Depósitos de bebidas</li>
+            <li><i class="fa-solid fa-briefcase-medical"></i> Farmácias</li>
+            <li><i class="fa-solid fa-glasses"></i> Óticas</li>
+            <li><i class="fa-solid fa-utensils"></i> Restaurantes</li>
+            <li><i class="fa-solid fa-bread-slice"></i> Padarias</li>
+            <li><i class="fa-solid fa-shop"></i> Lojas em geral</li>
+            <li><i class="fa-solid fa-ellipsis"></i> E muitos outros segmentos!</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <div class="beneficios-faixa">
+    <div class="container">
+      <div class="beneficios-faixa-grid">
+        <div class="beneficio-faixa-item">
+          <div class="servico-icon"><i class="fa-solid fa-sack-dollar"></i></div>
+          <p>Mais lucro e resultados</p>
+        </div>
+        <div class="beneficio-faixa-item">
+          <div class="servico-icon"><i class="fa-solid fa-chart-simple"></i></div>
+          <p>Controle e organização</p>
+        </div>
+        <div class="beneficio-faixa-item">
+          <div class="servico-icon"><i class="fa-solid fa-clock"></i></div>
+          <p>Economia de tempo</p>
+        </div>
+        <div class="beneficio-faixa-item">
+          <div class="servico-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <p>Segurança nas decisões</p>
+        </div>
+        <div class="beneficio-faixa-item">
+          <div class="servico-icon"><i class="fa-solid fa-people-group"></i></div>
+          <p>Foco no que realmente importa: fazer seu negócio crescer</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== APOIO A PESSOAS ENDIVIDADAS ===== -->
+  <section class="endividados">
+    <div class="container">
+      <div class="endividados-text">
+        <span class="eyebrow">Reorganização Financeira</span>
+        <h2>Também ajudamos pessoas endividadas a recuperar o controle</h2>
+        <p>Além da gestão financeira para empresas, oferecemos apoio para pessoas físicas que estão endividadas e precisam reorganizar as finanças, renegociar dívidas e voltar a ter tranquilidade no dia a dia.</p>
+        <a href="https://wa.me/5511972292688?text=Ol%C3%A1!%20Estou%20endividado(a)%20e%20gostaria%20de%20ajuda%20para%20reorganizar%20minhas%20finan%C3%A7as." target="_blank" rel="noopener" class="btn btn-primary">
+          <i class="fa-brands fa-whatsapp"></i> Quero Reorganizar Minhas Finanças
+        </a>
+      </div>
+
+      <div class="endividados-lista">
+        <ul class="lista-check">
+          <li><i class="fa-solid fa-circle-check"></i> Diagnóstico completo da situação financeira</li>
+          <li><i class="fa-solid fa-circle-check"></i> Apoio na renegociação de dívidas</li>
+          <li><i class="fa-solid fa-circle-check"></i> Plano de organização do orçamento familiar</li>
+          <li><i class="fa-solid fa-circle-check"></i> Acompanhamento até a recuperação do controle financeiro</li>
+          <li><i class="fa-solid fa-circle-check"></i> Atendimento humanizado, sem julgamentos</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRE-FOOTER ===== -->
+  <div class="pre-footer">
+    <div class="container">
+      <div>
+        <h3>Controle financeiro é o primeiro passo para a prosperidade!</h3>
+        <p>Organize, planeje e cresça. Fale com a gente e solicite um orçamento sem compromisso.</p>
+      </div>
+      <a href="https://wa.me/5511972292688?text=Ol%C3%A1!%20Quero%20solicitar%20um%20or%C3%A7amento%20de%20Gest%C3%A3o%20Financeira%20sem%20compromisso." target="_blank" rel="noopener" class="btn btn-outline">
+        <i class="fa-brands fa-whatsapp"></i> Solicitar Proposta
+      </a>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/adrianoconsultorpatrimonial/" aria-label="Instagram" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://linkedin.com/in/adriano-alves-37579186" aria-label="LinkedIn" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+        <div class="footer-info">
+          <div><i class="fa-solid fa-location-dot"></i> Santa Rita do Sapucaí, MG</div>
+          <div><i class="fa-solid fa-phone"></i> (11) 97229-2688</div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="ano-atual"></span> ABBL Group. Todos os direitos reservados.</span>
+        <a href="#">Política de Privacidade</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== BOTÃO FLUTUANTE WHATSAPP ===== -->
+  <a href="https://wa.me/5511972292688" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Fale conosco no WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- Script compartilhado: menu mobile, ano do footer, accordion FAQ -->
+  <script src="../../assets/js/main.js"></script>
+
+</body>
+</html>

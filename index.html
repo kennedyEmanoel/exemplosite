@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ABBL Group | Início</title>
+<meta name="description" content="ABBL Group — Gestão Financeira, Gestão Empresarial e Seguros.">
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- FontAwesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<!-- Estilos compartilhados -->
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/layout.css">
+
+<style>
+  /* ===== Estilos específicos da Home ===== */
+
+  /* Hero grande com imagem de fundo escurecida (placeholder via gradiente) */
+  .hero-home {
+    position: relative;
+    min-height: 560px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--branco);
+    background:
+      linear-gradient(rgba(7, 16, 35, 0.72), rgba(7, 16, 35, 0.72)),
+      linear-gradient(135deg, var(--azul-escuro), var(--azul-claro));
+    background-size: cover;
+    background-position: center;
+  }
+
+  .hero-home-content {
+    max-width: 720px;
+    padding: 0 20px;
+  }
+
+  .hero-home .eyebrow {
+    display: inline-block;
+    color: var(--laranja);
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+  }
+
+  .hero-home h1 {
+    font-size: 2.6rem;
+    font-weight: 800;
+    margin-bottom: 18px;
+  }
+
+  .hero-home p {
+    font-size: 1.1rem;
+    color: #dbe4f4;
+    margin-bottom: 32px;
+  }
+
+  .hero-home-actions {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  /* Seção "Quem Somos" (bloco resumido) */
+  .quem-somos .container {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    flex-wrap: wrap;
+  }
+
+  .quem-somos-text { flex: 1 1 460px; }
+
+  .quem-somos-text h2 { font-size: 1.9rem; font-weight: 800; margin-bottom: 18px; color: var(--azul-escuro); }
+
+  .quem-somos-text p { color: var(--cinza-texto); margin-bottom: 16px; }
+
+  .quem-somos-image { flex: 1 1 420px; }
+
+  .quem-somos-image .img-placeholder { width: 100%; height: 320px; }
+
+  /* Grid de serviços */
+  .servicos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+
+  .servico-card {
+    background: var(--branco);
+    border: 1px solid #eef1f6;
+    border-radius: var(--radius);
+    padding: 36px 28px;
+    text-align: center;
+    box-shadow: var(--sombra);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .servico-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 40px rgba(10,31,68,0.16);
+  }
+
+  .servico-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--azul-escuro), var(--azul-claro));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 22px;
+  }
+
+  .servico-icon i { font-size: 1.7rem; color: var(--branco); }
+
+  .servico-card h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--azul-destaque);
+  }
+
+  .servico-card p {
+    color: var(--cinza-texto);
+    font-size: 0.98rem;
+    margin-bottom: 24px;
+    flex: 1;
+  }
+
+  .servico-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--azul-destaque);
+    padding: 10px 0;
+    border-top: 1px solid #eef1f6;
+    margin-top: auto;
+    transition: color 0.2s ease, gap 0.2s ease;
+  }
+
+  .servico-link:hover {
+    color: var(--laranja);
+    gap: 12px;
+  }
+
+  @media (max-width: 900px) {
+    .servicos-grid { grid-template-columns: 1fr; }
+    .hero-home h1 { font-size: 2.1rem; }
+  }
+
+  @media (max-width: 600px) {
+    .hero-home { min-height: 460px; }
+    .hero-home h1 { font-size: 1.7rem; }
+    .quem-somos-text h2 { font-size: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="container">
+      <a href="index.html" class="topbar-logo"><i class="fa-solid fa-shield-halved"></i> ABBL Group</a>
+      <div class="topbar-info">
+        <div><i class="fa-solid fa-location-dot"></i> <span>Santa Rita do Sapucaí, MG</span></div>
+        <div><i class="fa-solid fa-phone"></i> <span>(11) 97229-2688</span></div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="navbar">
+    <div class="container">
+      <button class="navbar-toggle" aria-label="Abrir menu"><i class="fa-solid fa-bars"></i></button>
+      <div class="navbar-menu">
+        <ul class="navbar-links">
+          <li><a href="index.html" class="ativo">Início</a></li>
+          <li><a href="#quem-somos">Quem Somos</a></li>
+          <li><a href="#servicos">Nossos Serviços</a></li>
+        </ul>
+        <a href="#" class="navbar-cta">Acessar Área do Cliente</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <header class="hero-home">
+    <div class="hero-home-content">
+      <span class="eyebrow">ABBL Group</span>
+      <h1>Lorem ipsum dolor sit amet consectetur adipiscing elit</h1>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse potenti. Ut in nibh euismod, aliquet nunc eget, aliquam justo.</p>
+      <div class="hero-home-actions">
+        <a href="#servicos" class="btn btn-primary">
+          <i class="fa-solid fa-arrow-down"></i> Conheça Nossos Serviços
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <section class="quem-somos" id="quem-somos">
+    <div class="container">
+      <div class="quem-somos-text">
+        <span class="eyebrow" style="color: var(--laranja); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:1px; display:inline-block; margin-bottom:12px;">Quem Somos</span>
+        <h2>Lorem ipsum dolor sit amet consectetur</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus lacinia odio vitae vestibulum vestibulum. Cras venenatis euismod malesuada.</p>
+        <p>Praesent commodo cursus magna, vel scelerisque nisl consectetur et. Donec ullamcorper nulla non metus auctor fringilla.</p>
+        <a href="#servicos" class="btn btn-primary">Saiba Mais</a>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="servicos" id="servicos" style="background: var(--cinza-claro);">
+    <div class="container">
+      <div class="section-title">
+        <span class="eyebrow">Nossos Serviços</span>
+        <h2>Lorem ipsum dolor sit amet</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</p>
+      </div>
+
+      <div class="servicos-grid">
+        <div class="servico-card">
+          <div class="servico-icon"><i class="fa-solid fa-chart-line"></i></div>
+          <h3>Gestão Financeira</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore.</p>
+          <a href="paginas/gestao-financeira/index.html" class="servico-link">Ler mais <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="servico-card">
+          <div class="servico-icon"><i class="fa-solid fa-building"></i></div>
+          <h3>Gestão Empresarial</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore.</p>
+          <a href="paginas/gestao-empresarial/index.html" class="servico-link">Ler mais <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="servico-card">
+          <div class="servico-icon"><i class="fa-solid fa-car-side"></i></div>
+          <h3>Seguros</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore.</p>
+          <a href="paginas/seguros/index.html" class="servico-link">Ler mais <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/adrianoconsultorpatrimonial/" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://linkedin.com/in/adriano-alves-37579186" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+        <div class="footer-info">
+          <div><i class="fa-solid fa-location-dot"></i> Santa Rita do Sapucaí, MG</div>
+          <div><i class="fa-solid fa-phone"></i> (55) 11 97229-2688</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/5511972292688" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Fale conosco no WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <script src="assets/js/main.js"></script>
+
+</body>
+</html>

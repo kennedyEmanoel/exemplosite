@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seguros | ABBL Group</title>
+<meta name="description" content="Proteja seu veículo com quem entende do assunto. Cotação gratuita de seguro auto com Adriano Lima.">
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- FontAwesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<!-- Estilos compartilhados -->
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/layout.css">
+
+<style>
+  /* ===== Estilos específicos da página de Seguros ===== */
+  .hero-content {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .hero-content .hero-text {
+    max-width: 720px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 8px 16px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    margin-bottom: 22px;
+  }
+
+  .hero-badge i { color: var(--verde); }
+
+  .hero-text h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+  }
+
+  .hero-text .highlight { color: var(--laranja); }
+
+  .hero-text p {
+    font-size: 1.1rem;
+    color: #cfd9ea;
+    margin-bottom: 32px;
+    max-width: 560px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-trust {
+    display: flex;
+    gap: 24px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .hero-trust div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: #cfd9ea;
+  }
+
+  .hero-trust i { color: var(--verde); }
+
+  /* ===== Diferenciais (Cards) ===== */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+
+  .card {
+    background: var(--branco);
+    border: 1px solid #eef1f6;
+    border-radius: var(--radius);
+    padding: 36px 28px;
+    text-align: center;
+    box-shadow: var(--sombra);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 40px rgba(10,31,68,0.16);
+  }
+
+  .card-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--azul-escuro), var(--azul-claro));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 22px;
+  }
+
+  .card-icon i { font-size: 1.7rem; color: var(--branco); }
+
+  .card h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--azul-escuro);
+  }
+
+  .card p { color: var(--cinza-texto); font-size: 0.98rem; }
+
+  /* ===== Benefícios (Coberturas e Assistências) ===== */
+  .beneficios { background: var(--cinza-claro); }
+
+  .beneficios-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .beneficio-card {
+    background: var(--branco);
+    border: 1px solid #eef1f6;
+    border-radius: var(--radius);
+    padding: 28px 26px;
+    box-shadow: var(--sombra);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .beneficio-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 40px rgba(10,31,68,0.16);
+  }
+
+  .beneficio-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--azul-escuro), var(--azul-claro));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+  }
+
+  .beneficio-icon i { font-size: 1.35rem; color: var(--branco); }
+
+  .beneficio-card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+    color: var(--azul-escuro);
+  }
+
+  .beneficio-card ul li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.92rem;
+    color: var(--cinza-texto);
+    margin-bottom: 10px;
+  }
+
+  .beneficio-card ul li:last-child { margin-bottom: 0; }
+
+  .beneficio-card ul li i {
+    color: var(--verde);
+    font-size: 0.85rem;
+    margin-top: 4px;
+    flex-shrink: 0;
+  }
+
+  .beneficio-card ul li .opcional-tag {
+    display: inline-block;
+    margin-left: 6px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--laranja);
+    background: rgba(255,122,26,0.1);
+    padding: 2px 8px;
+    border-radius: 50px;
+  }
+
+  /* ===== Captura de Leads ===== */
+  .leads {
+    background: linear-gradient(135deg, var(--azul-escuro) 0%, var(--azul-medio) 100%);
+    color: var(--branco);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .leads::before {
+    content: '';
+    position: absolute;
+    bottom: -150px;
+    left: -150px;
+    width: 380px;
+    height: 380px;
+    background: radial-gradient(circle, rgba(37,211,102,0.15) 0%, rgba(37,211,102,0) 70%);
+    border-radius: 50%;
+  }
+
+  .leads-wrap {
+    display: flex;
+    gap: 50px;
+    align-items: center;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+  }
+
+  .leads-text { flex: 1 1 380px; }
+
+  .leads-text h2 { font-size: 2rem; font-weight: 800; margin-bottom: 16px; }
+
+  .leads-text p { color: #cfd9ea; font-size: 1.05rem; margin-bottom: 24px; }
+
+  .leads-lista li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    color: #e4ecf7;
+  }
+
+  .leads-lista i { color: var(--verde); }
+
+  .form-card {
+    flex: 1 1 380px;
+    background: var(--branco);
+    color: var(--azul-escuro);
+    border-radius: var(--radius);
+    padding: 36px 32px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+  }
+
+  .form-card h3 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .form-card .form-sub {
+    color: var(--cinza-texto);
+    font-size: 0.9rem;
+    margin-bottom: 24px;
+  }
+
+  .form-group { margin-bottom: 18px; }
+
+  .form-group label {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--azul-escuro);
+  }
+
+  .form-group input {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1.5px solid #dde3ec;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    background: var(--cinza-claro);
+  }
+
+  .form-group input:focus {
+    outline: none;
+    border-color: var(--azul-claro);
+    box-shadow: 0 0 0 3px rgba(27,61,117,0.12);
+    background: var(--branco);
+  }
+
+  .form-group input.erro {
+    border-color: #e0453c;
+    box-shadow: 0 0 0 3px rgba(224,69,60,0.12);
+  }
+
+  .form-erro-msg {
+    color: #e0453c;
+    font-size: 0.8rem;
+    margin-top: 5px;
+    display: none;
+  }
+
+  .form-erro-msg.visivel { display: block; }
+
+  .form-feedback {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    background: #e8f9ee;
+    color: #1a7d43;
+    padding: 14px 16px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-top: 16px;
+  }
+
+  .form-feedback.visivel { display: flex; }
+
+  .form-privacidade {
+    font-size: 0.78rem;
+    color: var(--cinza-texto);
+    text-align: center;
+    margin-top: 14px;
+  }
+
+  /* ===== FAQ ===== */
+  .faq { background: var(--cinza-claro); }
+
+  .faq-lista { max-width: 780px; margin: 0 auto; }
+
+  .faq-item {
+    background: var(--branco);
+    border-radius: 12px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 16px rgba(10,31,68,0.06);
+    overflow: hidden;
+    border: 1px solid #eef1f6;
+  }
+
+  .faq-pergunta {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: none;
+    border: none;
+    padding: 22px 24px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--azul-escuro);
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .faq-pergunta .icon-toggle {
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--cinza-claro);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+    color: var(--azul-medio);
+  }
+
+  .faq-item.ativo .faq-pergunta .icon-toggle {
+    background: var(--laranja);
+    color: var(--branco);
+    transform: rotate(45deg);
+  }
+
+  .faq-resposta {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.35s ease;
+    padding: 0 24px;
+  }
+
+  .faq-resposta p {
+    color: var(--cinza-texto);
+    padding-bottom: 22px;
+    font-size: 0.96rem;
+  }
+
+  .faq-item.ativo .faq-resposta {
+    max-height: 300px;
+  }
+
+  @media (max-width: 900px) {
+    .cards-grid { grid-template-columns: 1fr; }
+    .beneficios-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 600px) {
+    .hero-text h1 { font-size: 1.7rem; }
+    .hero-text p { font-size: 1rem; }
+    .beneficios-grid { grid-template-columns: 1fr; }
+    .form-card { padding: 28px 22px; }
+    .leads-text h2 { font-size: 1.6rem; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ===== TOPBAR ===== -->
+  <div class="topbar">
+    <div class="container">
+      <a href="../../index.html" class="topbar-logo"><i class="fa-solid fa-shield-halved"></i> ABBL Group</a>
+      <div class="topbar-info">
+        <div><i class="fa-solid fa-location-dot"></i> <span>Santa Rita do Sapucaí, MG</span></div>
+        <div><i class="fa-solid fa-phone"></i> <span>(11) 97229-2688</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <div class="container">
+      <button class="navbar-toggle" aria-label="Abrir menu"><i class="fa-solid fa-bars"></i></button>
+      <div class="navbar-menu">
+        <ul class="navbar-links">
+          <li><a href="../../index.html">Início</a></li>
+          <li><a href="../../index.html#quem-somos">Quem Somos</a></li>
+          <li><a href="../../index.html#servicos">Nossos Serviços</a></li>
+          <li><a href="../../index.html#proposta">Proposta</a></li>
+          <li><a href="#leads">Fale Conosco</a></li>
+        </ul>
+        <a href="#" class="navbar-cta">Acessar Área do Cliente</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <header class="hero page-hero" style="text-align:left; padding: 50px 0 70px;">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-text">
+          <span class="hero-badge"><i class="fa-solid fa-circle-check"></i> Cotação 100% gratuita e sem compromisso</span>
+          <h1>Proteja seu veículo com quem entende do assunto. <span class="highlight">Seguro justo</span> e sem dor de cabeça.</h1>
+          <p>Fale com Adriano Lima e encontre a proteção ideal para o seu perfil, com as melhores coberturas do mercado.</p>
+          <a href="#leads" class="btn btn-primary">
+            <i class="fa-solid fa-file-invoice"></i> Fazer Cotação Gratuita
+          </a>
+
+          <div class="hero-trust">
+            <div><i class="fa-solid fa-star"></i> Atendimento personalizado</div>
+            <div><i class="fa-solid fa-star"></i> Resposta rápida via WhatsApp</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== DIFERENCIAIS ===== -->
+  <section class="diferenciais">
+    <div class="container">
+      <div class="section-title">
+        <span class="eyebrow">Por que escolher o Adriano</span>
+        <h2>Diferenciais que fazem a diferença</h2>
+        <p>Um atendimento consultivo, humano e focado em encontrar a melhor cobertura para você.</p>
+      </div>
+
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-icon"><i class="fa-solid fa-comments"></i></div>
+          <h3>Atendimento Direto</h3>
+          <p>Sem robôs, sem centrais de atendimento. Fale diretamente com o Adriano e tire suas dúvidas na hora.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon"><i class="fa-solid fa-car-burst"></i></div>
+          <h3>Suporte em Sinistros</h3>
+          <p>Auxílio completo em caso de acidentes ou roubo, do primeiro contato até a resolução do seu caso.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon"><i class="fa-solid fa-award"></i></div>
+          <h3>As Melhores Opções</h3>
+          <p>Coberturas completas e planos sob medida para o seu perfil, com o melhor custo-benefício do mercado.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BENEFÍCIOS (COBERTURAS E ASSISTÊNCIAS) ===== -->
+  <section class="beneficios">
+    <div class="container">
+      <div class="section-title">
+        <span class="eyebrow">Coberturas e assistências</span>
+        <h2>Tudo o que a sua proteção veicular inclui</h2>
+        <p>Um pacote completo de coberturas e assistências pensado para te dar tranquilidade em qualquer situação.</p>
+      </div>
+
+      <div class="beneficios-grid">
+        <div class="beneficio-card">
+          <div class="beneficio-icon"><i class="fa-solid fa-shield"></i></div>
+          <h3>Coberturas Principais</h3>
+          <ul>
+            <li><i class="fa-solid fa-check"></i> Roubo e Furto</li>
+            <li><i class="fa-solid fa-check"></i> Colisão e Perda Total (PT)</li>
+            <li><i class="fa-solid fa-check"></i> Incêndio</li>
+            <li><i class="fa-solid fa-check"></i> Danos a terceiros (sem franquia)</li>
+            <li><i class="fa-solid fa-check"></i> Fenômenos da natureza (queda de árvore, enchente, granizo)</li>
+          </ul>
+        </div>
+
+        <div class="beneficio-card">
+          <div class="beneficio-icon"><i class="fa-solid fa-truck-pickup"></i></div>
+          <h3>Guincho e Socorro 24h</h3>
+          <ul>
+            <li><i class="fa-solid fa-check"></i> Guincho 24h: 5 atendimentos a cada 30 dias</li>
+            <li><i class="fa-solid fa-check"></i> 1 para cada: pane geral, roubo/furto, fenômenos da natureza, colisão e continuidade de viagem</li>
+            <li><i class="fa-solid fa-check"></i> Chaveiro</li>
+            <li><i class="fa-solid fa-check"></i> Socorro mecânico / elétrico</li>
+          </ul>
+        </div>
+
+        <div class="beneficio-card">
+          <div class="beneficio-icon"><i class="fa-solid fa-satellite-dish"></i></div>
+          <h3>Tecnologia e Extras</h3>
+          <ul>
+            <li><i class="fa-solid fa-check"></i> Rastreador e monitoramento pelo celular</li>
+            <li><i class="fa-solid fa-check"></i> Cobertura de vidros <span class="opcional-tag">Opcional</span></li>
+            <li><i class="fa-solid fa-check"></i> Carro reserva <span class="opcional-tag">Opcional</span></li>
+            <li><i class="fa-solid fa-check"></i> Livre de qualquer condutor</li>
+          </ul>
+        </div>
+
+        <div class="beneficio-card">
+          <div class="beneficio-icon"><i class="fa-solid fa-car-side"></i></div>
+          <h3>Uso por Aplicativo</h3>
+          <ul>
+            <li><i class="fa-solid fa-check"></i> Cobrimos 100% da Tabela FIPE (Uber, 99, etc.)</li>
+            <li><i class="fa-solid fa-check"></i> Sem cota de participação (roubo, furto, PT)</li>
+            <li><i class="fa-solid fa-check"></i> Táxi</li>
+          </ul>
+        </div>
+
+        <div class="beneficio-card">
+          <div class="beneficio-icon"><i class="fa-solid fa-house-medical"></i></div>
+          <h3>Assistência Pessoal e Familiar</h3>
+          <ul>
+            <li><i class="fa-solid fa-check"></i> Hospedagem pós-acidente</li>
+            <li><i class="fa-solid fa-check"></i> Assistência funeral (até R$ 2.000)</li>
+            <li><i class="fa-solid fa-check"></i> Auxílio pet</li>
+            <li><i class="fa-solid fa-check"></i> Auxílio residencial</li>
+          </ul>
+        </div>
+
+        <div class="beneficio-card">
+          <div class="beneficio-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+          <h3>Sem Burocracia</h3>
+          <ul>
+            <li><i class="fa-solid fa-check"></i> Sem carência</li>
+            <li><i class="fa-solid fa-check"></i> Sem fidelidade</li>
+            <li><i class="fa-solid fa-check"></i> Cobertura nacional</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CAPTURA DE LEADS ===== -->
+  <section class="leads" id="leads">
+    <div class="container leads-wrap">
+      <div class="leads-text">
+        <h2>Receba sua cotação personalizada</h2>
+        <p>Preencha o formulário abaixo e você será direcionado ao WhatsApp do Adriano com seus dados já preenchidos.</p>
+        <ul class="leads-lista">
+          <li><i class="fa-solid fa-circle-check"></i> Resposta em até algumas horas</li>
+          <li><i class="fa-solid fa-circle-check"></i> Sem compromisso de contratação</li>
+          <li><i class="fa-solid fa-circle-check"></i> Atendimento humanizado do início ao fim</li>
+        </ul>
+      </div>
+
+      <div class="form-card">
+        <h3>Solicite sua cotação</h3>
+        <p class="form-sub">Leva menos de 1 minuto para preencher.</p>
+
+        <form id="form-cotacao" novalidate>
+          <div class="form-group">
+            <label for="placa">Placa do veículo</label>
+            <input type="text" id="placa" name="placa" placeholder="Ex: ABC1D23">
+            <span class="form-erro-msg" id="erro-placa">Informe a placa do seu veículo.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="nome">Nome completo</label>
+            <input type="text" id="nome" name="nome" placeholder="Digite seu nome">
+            <span class="form-erro-msg" id="erro-nome">Por favor, informe seu nome.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="seuemail@exemplo.com">
+            <span class="form-erro-msg" id="erro-email">Informe um e-mail válido.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="telefone">Telefone</label>
+            <input type="tel" id="telefone" name="telefone" placeholder="(35) 99999-9999">
+            <span class="form-erro-msg" id="erro-telefone">Informe um telefone válido.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="cidade">Cidade e bairro que mora</label>
+            <input type="text" id="cidade" name="cidade" placeholder="Ex: Santa Rita do Sapucaí - Centro">
+            <span class="form-erro-msg" id="erro-cidade">Informe sua cidade e bairro.</span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">
+            <i class="fa-brands fa-whatsapp"></i> Receber minha cotação
+          </button>
+
+          <div class="form-feedback" id="form-feedback">
+            <i class="fa-solid fa-circle-check"></i> Redirecionando você para o WhatsApp...
+          </div>
+        </form>
+
+        <p class="form-privacidade">Seus dados estão seguros e não serão compartilhados com terceiros.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="faq">
+    <div class="container">
+      <div class="section-title">
+        <span class="eyebrow">Dúvidas frequentes</span>
+        <h2>Perguntas que todo mundo faz</h2>
+        <p>Não encontrou sua resposta? Fale direto com o Adriano pelo WhatsApp.</p>
+      </div>
+
+      <div class="faq-lista">
+        <div class="faq-item">
+          <button class="faq-pergunta">
+            A cobertura vale para motoristas de aplicativo?
+            <span class="icon-toggle"><i class="fa-solid fa-plus"></i></span>
+          </button>
+          <div class="faq-resposta">
+            <p>Sim. Existem planos específicos para quem utiliza o veículo para trabalhar com aplicativos como Uber e 99, com cobertura de 100% da Tabela FIPE. O Adriano avalia seu perfil de uso e indica a cobertura mais adequada para essa finalidade.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-pergunta">
+            Como funciona o acionamento em caso de sinistro?
+            <span class="icon-toggle"><i class="fa-solid fa-plus"></i></span>
+          </button>
+          <div class="faq-resposta">
+            <p>Basta entrar em contato diretamente com o Adriano, que vai te orientar em cada etapa do processo junto à seguradora, desde a abertura do sinistro até a conclusão do reparo ou indenização.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-pergunta">
+            Quais documentos preciso para cotar?
+            <span class="icon-toggle"><i class="fa-solid fa-plus"></i></span>
+          </button>
+          <div class="faq-resposta">
+            <p>Geralmente é necessário o documento do veículo (CRLV), CNH do condutor principal e um comprovante de endereço. O Adriano informa se algum documento adicional é necessário conforme seu caso.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRE-FOOTER ===== -->
+  <div class="pre-footer">
+    <div class="container">
+      <div>
+        <h3>Conheça mais sobre nossa solução</h3>
+        <p>Fale com nosso time e descubra o plano ideal para você.</p>
+      </div>
+      <a href="#leads" class="btn btn-outline">Solicitar Proposta</a>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+        <div class="footer-info">
+          <div><i class="fa-solid fa-location-dot"></i> Santa Rita do Sapucaí, MG</div>
+          <div><i class="fa-solid fa-phone"></i> (11) 97229-2688</div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="ano-atual"></span> ABBL Group. Todos os direitos reservados.</span>
+        <a href="#">Política de Privacidade</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== BOTÃO FLUTUANTE WHATSAPP ===== -->
+  <a href="https://wa.me/5511972292688?text=Ol%C3%A1%2C%20Adriano!%20Gostaria%20de%20fazer%20uma%20cota%C3%A7%C3%A3o%20de%20seguro." class="whatsapp-float" target="_blank" rel="noopener" aria-label="Fale conosco no WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- Script compartilhado: menu mobile, ano do footer, accordion FAQ -->
+  <script src="../../assets/js/main.js"></script>
+
+  <script>
+    // ===== Configuração do WhatsApp =====
+    const whatsappNumber = "5511972292688";
+
+    // ===== Validação e envio do formulário de cotação =====
+    const form = document.getElementById('form-cotacao');
+    const feedback = document.getElementById('form-feedback');
+
+    const campos = {
+      placa: {
+        input: document.getElementById('placa'),
+        erro: document.getElementById('erro-placa'),
+        validar: valor => valor.trim().length >= 6
+      },
+      nome: {
+        input: document.getElementById('nome'),
+        erro: document.getElementById('erro-nome'),
+        validar: valor => valor.trim().length >= 3
+      },
+      email: {
+        input: document.getElementById('email'),
+        erro: document.getElementById('erro-email'),
+        validar: valor => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valor.trim())
+      },
+      telefone: {
+        input: document.getElementById('telefone'),
+        erro: document.getElementById('erro-telefone'),
+        validar: valor => valor.replace(/\D/g, '').length >= 10
+      },
+      cidade: {
+        input: document.getElementById('cidade'),
+        erro: document.getElementById('erro-cidade'),
+        validar: valor => valor.trim().length >= 3
+      }
+    };
+
+    // Máscara simples para o campo de telefone
+    campos.telefone.input.addEventListener('input', (e) => {
+      let valor = e.target.value.replace(/\D/g, '').slice(0, 11);
+      if (valor.length > 6) {
+        valor = valor.replace(/(\d{2})(\d{5})(\d{0,4})/, '($1) $2-$3');
+      } else if (valor.length > 2) {
+        valor = valor.replace(/(\d{2})(\d{0,5})/, '($1) $2');
+      } else if (valor.length > 0) {
+        valor = valor.replace(/(\d{0,2})/, '($1');
+      }
+      e.target.value = valor;
+    });
+
+    function validarCampo(chave) {
+      const campo = campos[chave];
+      const valido = campo.validar(campo.input.value);
+
+      campo.input.classList.toggle('erro', !valido);
+      campo.erro.classList.toggle('visivel', !valido);
+
+      return valido;
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      let formValido = true;
+
+      Object.keys(campos).forEach(chave => {
+        if (!validarCampo(chave)) {
+          formValido = false;
+        }
+      });
+
+      if (!formValido) {
+        feedback.classList.remove('visivel');
+        return;
+      }
+
+      const mensagem =
+        "Olá, quero fazer minha cotação." + "\n" +
+        "Placa do veículo: " + campos.placa.input.value.trim() + "\n" +
+        "Nome completo: " + campos.nome.input.value.trim() + "\n" +
+        "Email: " + campos.email.input.value.trim() + "\n" +
+        "Telefone: " + campos.telefone.input.value.trim() + "\n" +
+        "Cidade e bairro que mora: " + campos.cidade.input.value.trim();
+
+      const mensagemCodificada = encodeURIComponent(mensagem);
+      const urlWhatsapp = `https://api.whatsapp.com/send?phone=${whatsappNumber}&text=${mensagemCodificada}`;
+
+      feedback.classList.add('visivel');
+
+      setTimeout(() => {
+        window.open(urlWhatsapp, '_blank');
+        feedback.classList.remove('visivel');
+        form.reset();
+      }, 800);
+    });
+
+    Object.keys(campos).forEach(chave => {
+      campos[chave].input.addEventListener('input', () => {
+        if (campos[chave].input.classList.contains('erro')) {
+          validarCampo(chave);
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

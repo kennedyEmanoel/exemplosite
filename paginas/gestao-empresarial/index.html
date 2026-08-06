@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gestão Empresarial | ABBL Group</title>
+<meta name="description" content="Gestão Empresarial ABBL Group.">
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- FontAwesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<!-- Estilos compartilhados -->
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/layout.css">
+
+<style>
+  /* ===== Estilos específicos desta página ===== */
+  .destaques-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 50px;
+  }
+
+  .destaque-item {
+    background: var(--branco);
+    border: 1px solid #eef1f6;
+    border-radius: var(--radius);
+    padding: 28px;
+    text-align: center;
+    box-shadow: var(--sombra);
+  }
+
+  .destaque-item .servico-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--azul-escuro), var(--azul-claro));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 18px;
+  }
+
+  .destaque-item .servico-icon i { font-size: 1.4rem; color: var(--branco); }
+
+  .destaque-item h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; color: var(--azul-escuro); }
+
+  .destaque-item p { font-size: 0.9rem; color: var(--cinza-texto); }
+
+  @media (max-width: 900px) {
+    .destaques-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">
+      <a href="../../index.html" class="topbar-logo"><i class="fa-solid fa-shield-halved"></i> ABBL Group</a>
+      <div class="topbar-info">
+        <div><i class="fa-solid fa-location-dot"></i> <span>Santa Rita do Sapucaí, MG</span></div>
+        <div><i class="fa-solid fa-phone"></i> <span>(11) 97229-2688</span></div>
+      </div>
+    </div>
+  </div>
+
+  <header class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Nossos Serviços</span>
+      <h1>Gestão Empresarial</h1>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.</p>
+      <div class="breadcrumb">
+        <a href="../../index.html">Início</a> / Gestão Empresarial
+      </div>
+    </div>
+  </header>
+
+  <section class="content-block content-block--center">
+    <div class="container">
+      <div class="content-block-text">
+        <span class="eyebrow" style="color: var(--laranja); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:1px; display:inline-block; margin-bottom:12px;">Sobre o Serviço</span>
+        <h2>Lorem ipsum dolor sit amet consectetur</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus lacinia odio vitae vestibulum vestibulum. Cras venenatis euismod malesuada.</p>
+        <p>Praesent commodo cursus magna, vel scelerisque nisl consectetur et. Donec ullamcorper nulla non metus auctor fringilla. Nulla vitae elit libero, a pharetra augue.</p>
+        <a href="https://wa.me/5511972292688?text=Ol%C3%A1!%20Quero%20solicitar%20uma%20proposta%20de%20Gest%C3%A3o%20Empresarial." target="_blank" rel="noopener" class="btn btn-primary">
+          <i class="fa-brands fa-whatsapp"></i> Solicitar Proposta
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-block content-block--center" style="background: var(--cinza-claro);">
+    <div class="container">
+      <div class="content-block-text">
+        <span class="eyebrow" style="color: var(--laranja); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:1px; display:inline-block; margin-bottom:12px;">Como Funciona</span>
+        <h2>Lorem ipsum dolor sit amet consectetur</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+        <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-title">
+        <span class="eyebrow">Diferenciais</span>
+        <h2>Lorem ipsum dolor sit amet</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.</p>
+      </div>
+
+      <div class="destaques-grid">
+        <div class="destaque-item">
+          <div class="servico-icon"><i class="fa-solid fa-sitemap"></i></div>
+          <h3>Lorem Ipsum</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+        </div>
+        <div class="destaque-item">
+          <div class="servico-icon"><i class="fa-solid fa-briefcase"></i></div>
+          <h3>Lorem Ipsum</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+        </div>
+        <div class="destaque-item">
+          <div class="servico-icon"><i class="fa-solid fa-bullseye"></i></div>
+          <h3>Lorem Ipsum</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRE-FOOTER ===== -->
+  <div class="pre-footer">
+    <div class="container">
+      <div>
+        <h3>Conheça mais sobre nossa solução</h3>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+      </div>
+      <a href="https://wa.me/5511972292688?text=Ol%C3%A1!%20Quero%20solicitar%20uma%20proposta%20de%20Gest%C3%A3o%20Empresarial." target="_blank" rel="noopener" class="btn btn-outline">
+        <i class="fa-brands fa-whatsapp"></i> Solicitar Proposta
+      </a>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/adrianoconsultorpatrimonial/" aria-label="Instagram" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://linkedin.com/in/adriano-alves-37579186" aria-label="LinkedIn" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+        <div class="footer-info">
+          <div><i class="fa-solid fa-location-dot"></i> Santa Rita do Sapucaí, MG</div>
+          <div><i class="fa-solid fa-phone"></i> (11) 97229-2688</div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="ano-atual"></span> ABBL Group. Todos os direitos reservados.</span>
+        <a href="#">Política de Privacidade</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== BOTÃO FLUTUANTE WHATSAPP ===== -->
+  <a href="https://wa.me/5511972292688" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Fale conosco no WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- Script compartilhado: menu mobile, ano do footer, accordion FAQ -->
+  <script src="../../assets/js/main.js"></script>
+
+</body>
+</html>
